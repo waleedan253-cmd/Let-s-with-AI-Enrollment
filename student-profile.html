@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile — Let's With AI</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- ORB BACKGROUNDS -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- STUDENT PROFILE PAGE -->
+    <div id="studentProfile">
+        <div class="profile-container">
+            <div style="margin-bottom:20px;padding-top:20px;">
+                <a href="index.html" id="profileBackBtn"
+                    style="color:var(--text-muted);font-size:0.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+                    <i class="bi bi-arrow-left"></i> Back
+                </a>
+            </div>
+            <div class="profile-card">
+                <div class="profile-header-bg">
+                    <div class="profile-avatar" id="profileAvatar">A</div>
+                    <div class="profile-name" id="profileName">Student Name</div>
+                    <div class="profile-email" id="profileEmail">email@example.com</div>
+                    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+                        <span
+                            style="background:rgba(255,255,255,0.2);color:#fff;padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:600;">AI
+                            Web Dev Course</span>
+                        <span class="badge-status badge-approved" id="profileStatus">Active</span>
+                    </div>
+                </div>
+                <div class="profile-body">
+                    <!-- INFO -->
+                    <div
+                        style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:28px;">
+                        <div
+                            style="font-family:var(--font-display);font-weight:700;font-size:0.9rem;margin-bottom:14px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;">
+                            <i class="bi bi-person-lines-fill me-2"></i>Enrollment Details
+                        </div>
+                        <div class="info-row">
+                            <span class="info-key">WhatsApp</span>
+                            <span class="info-val" id="profileWhatsapp">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-key">Enrollment Date</span>
+                            <span class="info-val" id="profileEnrollDate">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-key">Approved Date</span>
+                            <span class="info-val" id="profileApproveDate">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-key">Total Course Fee</span>
+                            <span class="info-val">6,000 PKR</span>
+                        </div>
+                    </div>
+
+                    <!-- PAYMENT SCHEDULE -->
+                    <div class="schedule-title">
+                        <i class="bi bi-calendar2-check" style="color:var(--accent)"></i> Payment Schedule
+                    </div>
+                    <div id="paymentScheduleList"></div>
+
+                    <!-- NEXT PAYMENT ALERT -->
+                    <div id="nextPaymentAlert"
+                        style="background:rgba(255,193,7,0.1);border:1px solid rgba(255,193,7,0.3);border-radius:12px;padding:16px 20px;margin-top:16px;display:none;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <i class="bi bi-alarm" style="color:#ffc107;font-size:1.2rem;"></i>
+                            <div>
+                                <div style="font-weight:600;font-size:0.9rem;">Upcoming Payment</div>
+                                <div style="color:var(--text-muted);font-size:0.82rem;" id="nextPaymentText">—</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                style="margin-top:20px;padding-bottom:40px;text-align:center;color:var(--text-muted);font-size:0.78rem;">
+                Let's With AI · AI Web Development Course
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="config.js"></script>
+    <script src="student-profile.js"></script>
+</body>
+
+</html>
